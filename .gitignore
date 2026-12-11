@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+*.duckdb
+*.duckdb.wal
+data/raw/*.parquet
+.ipynb_checkpoints/
