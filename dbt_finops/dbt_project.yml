@@ -1,0 +1,15 @@
+name: 'dbt_finops'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_finops'
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_finops:
+    +materialized: view
