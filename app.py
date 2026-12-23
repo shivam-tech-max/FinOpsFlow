@@ -4,7 +4,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
 import streamlit as st
-
+import json
+from pathlib import Path
 st.set_page_config(
     page_title="FinOpsFlow — Cloud Cost Intelligence",
     page_icon="💸",
@@ -234,3 +235,17 @@ with tab_anomalies:
             st.dataframe(df_anom_summary, use_container_width=True)
     else:
         st.info("No anomaly records found. Run `python src/anomaly_detector.py` first.")
+        st.divider()
+    st.subheader("Latest Webhook Alert Payload")
+
+    alert_log_path = Path("data/anomaly_alerts.log")
+    if alert_log_path.exists():
+        lines = [line.strip() for line in alert_log_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if lines:
+            latest_alert = json.loads(lines[-1])
+            st.caption(f"Last alert triggered at: {latest_alert.get('timestamp_utc', 'N/A')}")
+            st.json(latest_alert)
+        else:
+            st.info("Webhook alert log is empty. Run `python src/anomaly_detector.py` to generate an alert.")
+    else:
+        st.info("No webhook alert log found yet. Run `python src/anomaly_detector.py` first.")
