@@ -1,3 +1,8 @@
+import json
+import os
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
 import duckdb
 import pandas as pd
 
@@ -124,9 +129,61 @@ def detect_cost_anomalies(
             .head(10)
             .to_string(index=False)
         )
-
+        send_webhook_alert(flagged)
     con.close()
 
+def send_webhook_alert(anomalies_df, max_items=5):
 
+
+    """Trigger a real webhook POST (if WEBHOOK_URL is set) or log a mock JSON alert."""
+    if anomalies_df is None or len(anomalies_df) == 0:
+        print("[WEBHOOK] No anomalies detected. Skipping alert.")
+        return None
+
+    top_anomalies = anomalies_df.head(max_items)
+    records = []
+    for _, row in top_anomalies.iterrows():
+        records.append({
+            "date": str(row.get("charge_date", row.get("billing_date", "N/A"))),
+            "provider": str(row.get("ProviderName", "N/A")),
+            "service": str(row.get("ServiceName", "N/A")),
+            "tier": str(row.get("CustomerTier", "N/A")),
+            "daily_cost": float(row.get("daily_cost", 0.0)),
+            "z_score": float(row.get("z_score", 0.0)),
+        })
+
+    payload = {
+        "project": "FinOpsFlow",
+        "event": "COST_ANOMALY_ALERT",
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "total_flagged": int(len(anomalies_df)),
+        "top_anomalies": records,
+    }
+
+    webhook_url = os.getenv("WEBHOOK_URL", "").strip()
+    log_path = Path("data/anomaly_alerts.log")
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(log_path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(payload) + "\n")
+
+    if not webhook_url:
+        print(f"[WEBHOOK - MOCK] Logged {len(records)} top anomalies to {log_path}")
+        print(json.dumps(payload, indent=2))
+        return payload
+
+    req = urllib.request.Request(
+        webhook_url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            print(f"[WEBHOOK - SENT] Status {resp.status} -> {webhook_url}")
+    except Exception as exc:
+        print(f"[WEBHOOK - ERROR] Failed to deliver alert: {exc}")
+
+    return payload  
 if __name__ == "__main__":
     detect_cost_anomalies()
+  
