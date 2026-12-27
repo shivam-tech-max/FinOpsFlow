@@ -9,4 +9,7 @@ Cloud Cost Intelligence & Unit Economics Engine - Data Analytics Internship Proj
 2. **Normalization & Modeling:** FOCUS 1.0 schema standardization and `dbt_finops` analytical views for daily spend and unit economics.
 3. **Anomaly Detection:** Automated cost spike scanning in `src/anomaly_detector.py` with webhook alert payloads.
 4. **Visualization:** Interactive Streamlit dashboard (`app.py`) with Overview Waterfall, Spend Flow Sankey, Unit Economics, and Anomalies tabs.
-5.
+## Demo & Review Walkthrough
+- **Pipeline Execution:** Run `python src/pipeline_runner.py` to generate AWS/Azure billing + DAU telemetry, normalize to FOCUS 1.0, and populate DuckDB (`data/finops_warehouse.duckdb`).
+- **Interactive Dashboard:** Launch `streamlit run app.py` (`http://localhost:8501`) to explore Overview Waterfall, Cloud Spend Allocation Sankey, Unit Economics, and Anomaly Alerts.
+-
