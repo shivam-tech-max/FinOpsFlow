@@ -12,4 +12,7 @@ Cloud Cost Intelligence & Unit Economics Engine - Data Analytics Internship Proj
 ## Demo & Review Walkthrough
 - **Pipeline Execution:** Run `python src/pipeline_runner.py` to generate AWS/Azure billing + DAU telemetry, normalize to FOCUS 1.0, and populate DuckDB (`data/finops_warehouse.duckdb`).
 - **Interactive Dashboard:** Launch `streamlit run app.py` (`http://localhost:8501`) to explore Overview Waterfall, Cloud Spend Allocation Sankey, Unit Economics, and Anomaly Alerts.
+## Tech Stack & Key Highlights
+- **Core Stack:** Python, DuckDB, Pandas, dbt (`dbt_finops`), FOCUS 1.0, Streamlit.
+- **Key Features:** Multi-cloud AWS/Azure billing normalization, DAU-based unit economics allocation, Z-score anomaly detection with webhook alerts, and interactive Sankey spend flow visualization.
 -
