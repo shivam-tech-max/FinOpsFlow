@@ -15,4 +15,7 @@ Cloud Cost Intelligence & Unit Economics Engine - Data Analytics Internship Proj
 ## Tech Stack & Key Highlights
 - **Core Stack:** Python, DuckDB, Pandas, dbt (`dbt_finops`), FOCUS 1.0, Streamlit.
 - **Key Features:** Multi-cloud AWS/Azure billing normalization, DAU-based unit economics allocation, Z-score anomaly detection with webhook alerts, and interactive Sankey spend flow visualization.
+## Data Quality & Validation
+- **FOCUS 1.0 Alignment:** Verified unified billing column mapping across mock AWS and Azure datasets inside DuckDB (`data/finops_warehouse.duckdb`).
+- **Pipeline Verification:** Tested end-to-end execution via `python src/pipeline_runner.py` and verified all analytical views (`vw_tier_margin_summary`, `vw_top_services`, `vw_anomalies_and_savings`) inside `app.py`.
 -
