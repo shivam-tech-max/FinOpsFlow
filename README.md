@@ -18,4 +18,7 @@ Cloud Cost Intelligence & Unit Economics Engine - Data Analytics Internship Proj
 ## Data Quality & Validation
 - **FOCUS 1.0 Alignment:** Verified unified billing column mapping across mock AWS and Azure datasets inside DuckDB (`data/finops_warehouse.duckdb`).
 - **Pipeline Verification:** Tested end-to-end execution via `python src/pipeline_runner.py` and verified all analytical views (`vw_tier_margin_summary`, `vw_top_services`, `vw_anomalies_and_savings`) inside `app.py`.
+## Future Enhancements
+- **Live Cloud Integration:** Connect real-time AWS Cost and Usage Reports (CUR) and Azure Billing APIs to replace mock datasets.
+- **Automated Alerting:** Integrate `src/anomaly_detector.py` webhook payloads directly with Slack or Microsoft Teams channels for instant cost-spike notifications.
 -
